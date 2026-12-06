@@ -1,558 +1,429 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Gautam Kumar Jha {OFFICIAL}</title>
-
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+<div id="gautam-trading-page">
 
 <style>
-*{
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap');
+
+#gautam-trading-page,
+#gautam-trading-page *{
+  box-sizing:border-box;
 }
 
-body{
-    font-family:'Poppins',sans-serif;
-    background:#030817;
-    color:#fff;
-    overflow-x:hidden;
+#gautam-trading-page{
+  width:100%;
+  min-height:100vh;
+  margin:0;
+  padding:0 0 45px;
+  background:#050d1b;
+  color:#fff;
+  font-family:'Poppins','Noto Sans Devanagari',sans-serif;
+  text-align:center;
+  overflow:hidden;
+  position:relative;
+  isolation:isolate;
 }
 
-/* HEADER */
-.header{
-    position:sticky;
-    top:0;
-    z-index:999;
-    background:#111c31;
-    border-bottom:1px solid rgba(0,255,190,.15);
-    padding:17px 25px;
+/* BACKGROUND GRID */
+
+#gautam-trading-page:before{
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:-2;
+  background:
+  linear-gradient(rgba(140,160,180,.17) 1px,transparent 1px),
+  linear-gradient(90deg,rgba(140,160,180,.17) 1px,transparent 1px),
+  radial-gradient(ellipse at 50% 20%,#40351b 0%,#101a28 42%,#050d1b 85%);
+  background-size:85px 85px,85px 85px,100% 100%;
 }
 
-.header-inner{
-    max-width:1100px;
-    margin:auto;
-    display:flex;
-    align-items:center;
-    justify-content:space-between;
-    gap:10px;
+/* CANDLE EFFECT */
+
+#gautam-trading-page:after{
+  content:"";
+  position:absolute;
+  z-index:-1;
+  inset:500px 0 0;
+  opacity:.17;
+  background:
+  repeating-linear-gradient(90deg,
+  transparent 0 45px,
+  #00d69b 46px 54px,
+  transparent 55px 95px);
+  mask-image:linear-gradient(to bottom,transparent,#000 20%,#000 85%,transparent);
+  pointer-events:none;
 }
 
-.brand{
-    display:flex;
-    align-items:center;
-    gap:12px;
+#gautam-trading-page .ticker{
+  width:100%;
+  height:64px;
+  display:flex;
+  align-items:center;
+  overflow:hidden;
+  white-space:nowrap;
+  background:#101010;
+  border-bottom:1px solid #444;
 }
 
-.brand img{
-    width:65px;
-    height:65px;
-    border-radius:50%;
-    border:2px solid #00e5a0;
-    object-fit:cover;
+#gautam-trading-page .ticker-content{
+  display:flex;
+  gap:65px;
+  min-width:max-content;
+  animation:gautam-scroll 22s linear infinite;
+  font-size:22px;
+  font-weight:700;
 }
 
-.brand-name{
-    font-family:'Playfair Display',serif;
-    font-size:21px;
-    font-weight:800;
+#gautam-trading-page .green{
+  color:#00df8c;
 }
 
-.trusted{
-    border:1px solid #006d65;
-    color:#00d9ae;
-    padding:11px 18px;
-    border-radius:30px;
-    font-size:14px;
-    font-weight:700;
-    white-space:nowrap;
+#gautam-trading-page .red{
+  color:#ff3c57;
 }
 
-/* HERO */
-.hero{
-    background:linear-gradient(145deg,#b5e9dd 0%,#83b8ae 48%,#526f70 100%);
-    text-align:center;
-    padding:45px 20px 65px;
+@keyframes gautam-scroll{
+  from{transform:translateX(0)}
+  to{transform:translateX(-50%)}
 }
 
-.hero-logo{
-    width:175px;
-    height:175px;
-    border-radius:50%;
-    object-fit:cover;
-    border:5px solid #00e5a0;
-    box-shadow:0 0 25px rgba(0,255,170,.5);
-    margin:0 auto 35px;
+/* MAIN HERO */
+
+#gautam-trading-page .hero{
+  padding:75px 22px 45px;
+  max-width:850px;
+  margin:auto;
 }
 
-.promise{
-    display:inline-block;
-    background:#101a30;
-    border:1px solid #00cba4;
-    border-radius:30px;
-    padding:11px 23px;
-    color:#00e5bd;
-    font-weight:600;
-    font-size:17px;
-    margin-bottom:25px;
+#gautam-trading-page .profile{
+  width:235px;
+  height:235px;
+  margin:0 auto 40px;
+  border-radius:50%;
+  padding:8px;
+  background:linear-gradient(135deg,#ffe000,#ff8c00);
+  box-shadow:0 0 35px rgba(255,174,0,.28);
 }
 
-.hero h1{
-    font-size:36px;
-    line-height:1.42;
-    font-weight:800;
-    max-width:850px;
-    margin:0 auto 25px;
-    color:#fff;
+#gautam-trading-page .profile img{
+  width:100%;
+  height:100%;
+  border-radius:50%;
+  object-fit:cover;
+  border:5px solid #101827;
+  display:block;
 }
 
-.gradient-text{
-    background:linear-gradient(90deg,#00d69b,#00a9d9);
-    -webkit-background-clip:text;
-    background-clip:text;
-    color:transparent;
-    font-family:'Playfair Display',serif;
+#gautam-trading-page .live-badge{
+  display:inline-block;
+  padding:10px 24px;
+  border-radius:40px;
+  border:1px solid #087c52;
+  background:rgba(0,180,110,.12);
+  color:#00e99a;
+  font-size:20px;
+  font-weight:700;
+  margin-bottom:35px;
 }
 
-.hero-description{
-    max-width:750px;
-    margin:0 auto;
-    color:#e0f0ec;
-    font-size:19px;
-    line-height:1.9;
+#gautam-trading-page h1{
+  font-size:55px;
+  line-height:1.35;
+  font-weight:800;
+  margin:0 0 20px;
+  color:#fff;
+}
+
+#gautam-trading-page h1 span{
+  display:block;
+  background:linear-gradient(90deg,#ffd52c,#ff8500);
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+}
+
+#gautam-trading-page .hindi-title{
+  font-size:27px;
+  color:#aeb9c8;
+  margin:15px 0 40px;
+}
+
+#gautam-trading-page .description{
+  font-size:24px;
+  line-height:1.8;
+  color:#dce2ec;
+  margin:0 auto 45px;
+  max-width:750px;
+}
+
+#gautam-trading-page .description .hindi{
+  display:block;
+  color:#aab5c4;
+  margin-top:8px;
 }
 
 /* TELEGRAM BUTTON */
-.join-button{
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    gap:18px;
-    max-width:680px;
-    width:100%;
-    margin:65px auto 22px;
-    padding:29px 15px;
-    border-radius:30px;
-    text-decoration:none;
-    color:#031322;
-    font-size:24px;
-    font-weight:800;
-    background:linear-gradient(100deg,#00d6a1,#00c5ed);
-    box-shadow:0 10px 30px rgba(0,225,190,.2);
-    transition:.3s;
+
+#gautam-trading-page .telegram-btn{
+  display:block;
+  max-width:510px;
+  width:95%;
+  margin:30px auto;
+  padding:25px 15px;
+  border-radius:100px;
+  text-decoration:none;
+  background:linear-gradient(100deg,#ffd51a,#ff8800);
+  color:#111;
+  font-size:29px;
+  font-weight:800;
+  line-height:1.5;
+  box-shadow:0 12px 35px rgba(255,155,0,.22);
+  transition:.3s;
 }
 
-.join-button:hover{
-    transform:translateY(-4px);
-    box-shadow:0 15px 35px rgba(0,225,190,.35);
+#gautam-trading-page .telegram-btn:hover{
+  transform:scale(1.03);
+  box-shadow:0 12px 45px rgba(255,155,0,.4);
 }
 
-.telegram-icon{
-    width:42px;
-    height:42px;
-    background:#031322;
-    border-radius:50%;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    flex-shrink:0;
+#gautam-trading-page .telegram-btn small{
+  display:block;
+  font-size:19px;
+  font-weight:600;
 }
 
-.telegram-icon svg{
-    width:25px;
-    fill:#00d6bd;
+#gautam-trading-page .free-text{
+  font-size:21px;
+  color:#aab4c3;
+  margin:25px 0 65px;
 }
 
-.free-text{
-    color:#b6d4ce;
-    font-size:17px;
+/* FEATURES */
+
+#gautam-trading-page .features{
+  max-width:850px;
+  padding:0 35px;
+  margin:0 auto;
 }
 
-.free-text span{
-    color:#00dfb0;
-    font-weight:700;
+#gautam-trading-page .feature-card{
+  text-align:left;
+  padding:37px 38px;
+  margin-bottom:28px;
+  border:1px solid #526071;
+  border-radius:40px;
+  background:rgba(9,23,39,.95);
+  box-shadow:0 8px 25px rgba(0,0,0,.18);
 }
 
-/* BENEFITS */
-.benefits{
-    background:#111d32;
-    border:1px solid rgba(0,220,180,.25);
-    border-radius:28px;
-    max-width:900px;
-    margin:0 auto;
-    padding:35px;
+#gautam-trading-page .feature-icon{
+  font-size:48px;
+  display:block;
+  margin-bottom:20px;
 }
 
-.section-title{
-    text-align:center;
-    font-size:22px;
-    font-weight:700;
-    margin-bottom:45px;
+#gautam-trading-page .feature-card h3{
+  font-size:29px;
+  font-weight:700;
+  margin:0 0 8px;
+  color:#f4f6fa;
 }
 
-.benefit-card{
-    display:flex;
-    align-items:center;
-    gap:22px;
-    padding:24px;
-    margin-bottom:20px;
-    background:#0e1930;
-    border:1px solid #233149;
-    border-radius:22px;
-    transition:.3s;
+#gautam-trading-page .feature-card p{
+  font-size:21px;
+  color:#aeb9c8;
+  margin:0;
 }
 
-.benefit-card:last-child{
-    margin-bottom:0;
+/* BOTTOM CTA */
+
+#gautam-trading-page .bottom-cta{
+  max-width:850px;
+  margin:80px auto 40px;
+  padding:55px 30px;
+  border:1px solid #665c32;
+  border-radius:48px;
+  background:rgba(8,22,39,.97);
 }
 
-.benefit-card:hover{
-    border-color:#00cfa9;
-    transform:translateY(-3px);
+#gautam-trading-page .bottom-cta h2{
+  font-size:46px;
+  line-height:1.4;
+  margin:0 0 12px;
+  font-weight:800;
 }
 
-.benefit-icon{
-    min-width:62px;
-    width:62px;
-    height:62px;
-    border-radius:16px;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    color:#00d9b0;
-    background:rgba(0,220,180,.09);
-    border:1px solid rgba(0,220,180,.2);
-    font-size:29px;
+#gautam-trading-page .bottom-cta .hindi{
+  font-size:24px;
+  color:#aeb9c8;
+  margin-bottom:35px;
 }
 
-.benefit-card:nth-of-type(3) .benefit-icon{
-    color:#00c9ed;
-    background:rgba(0,180,220,.1);
-}
-
-.benefit-card h3{
-    font-size:20px;
-    margin-bottom:5px;
-    font-weight:700;
-}
-
-.benefit-card p{
-    color:#9baec0;
-    font-size:17px;
-    line-height:1.65;
-}
-
-/* DISCLAIMER */
-.disclaimer{
-    max-width:900px;
-    margin:42px auto;
-    padding:30px;
-    border:1px solid #253149;
-    border-radius:23px;
-    background:#070b20;
-}
-
-.disclaimer h3{
-    color:#ffc928;
-    font-size:19px;
-    margin-bottom:20px;
-}
-
-.disclaimer p{
-    color:#9ba9bd;
-    font-size:17px;
-    line-height:1.85;
-    margin-bottom:15px;
-}
-
-.disclaimer strong{
-    color:#aab9cd;
-}
-
-/* FOOTER */
-.footer{
-    text-align:center;
-    padding:35px 15px;
-    border-top:1px solid #202c40;
-    color:#9caabe;
-    background:#101b30;
-    font-size:16px;
-    line-height:2;
-}
-
-.footer strong{
-    font-family:'Playfair Display',serif;
-    color:#b9c4d2;
-}
-
-.footer a{
-    color:#9caabe;
-    text-decoration:none;
-    margin:0 10px;
+#gautam-trading-page .disclaimer{
+  padding:25px 15px;
+  font-size:16px;
+  color:#8995a5;
+  line-height:1.8;
 }
 
 /* MOBILE RESPONSIVE */
+
 @media(max-width:600px){
 
-    .header{
-        padding:14px 17px;
-    }
+  #gautam-trading-page .hero{
+    padding:65px 17px 35px;
+  }
 
-    .brand img{
-        width:58px;
-        height:58px;
-    }
+  #gautam-trading-page .profile{
+    width:220px;
+    height:220px;
+  }
 
-    .brand-name{
-        font-size:17px;
-    }
+  #gautam-trading-page h1{
+    font-size:37px;
+  }
 
-    .trusted{
-        font-size:11px;
-        padding:10px 12px;
-    }
+  #gautam-trading-page .live-badge{
+    font-size:14px;
+    padding:9px 15px;
+  }
 
-    .hero{
-        padding:42px 20px 55px;
-    }
+  #gautam-trading-page .hindi-title{
+    font-size:21px;
+  }
 
-    .hero-logo{
-        width:165px;
-        height:165px;
-        margin-bottom:30px;
-    }
+  #gautam-trading-page .description{
+    font-size:19px;
+  }
 
-    .promise{
-        font-size:15px;
-        padding:10px 15px;
-    }
+  #gautam-trading-page .telegram-btn{
+    font-size:23px;
+    padding:21px 10px;
+  }
 
-    .hero h1{
-        font-size:28px;
-        line-height:1.48;
-        margin-bottom:25px;
-    }
+  #gautam-trading-page .telegram-btn small{
+    font-size:16px;
+  }
 
-    .hero-description{
-        font-size:17px;
-        line-height:2;
-    }
+  #gautam-trading-page .free-text{
+    font-size:16px;
+    margin-bottom:55px;
+  }
 
-    .join-button{
-        margin-top:65px;
-        padding:27px 10px;
-        border-radius:28px;
-        font-size:20px;
-        gap:13px;
-    }
+  #gautam-trading-page .features{
+    padding:0 18px;
+  }
 
-    .telegram-icon{
-        width:40px;
-        height:40px;
-    }
+  #gautam-trading-page .feature-card{
+    padding:30px 25px;
+    border-radius:35px;
+    margin-bottom:25px;
+  }
 
-    .free-text{
-        font-size:16px;
-    }
+  #gautam-trading-page .feature-icon{
+    font-size:42px;
+  }
 
-    .benefits{
-        margin:0 28px;
-        padding:30px 20px;
-        border-radius:27px;
-    }
+  #gautam-trading-page .feature-card h3{
+    font-size:24px;
+  }
 
-    .section-title{
-        font-size:20px;
-        margin-bottom:45px;
-    }
+  #gautam-trading-page .feature-card p{
+    font-size:17px;
+  }
 
-    .benefit-card{
-        padding:24px;
-        gap:15px;
-        border-radius:21px;
-    }
+  #gautam-trading-page .bottom-cta{
+    margin:65px 18px 30px;
+    padding:40px 17px;
+    border-radius:40px;
+  }
 
-    .benefit-icon{
-        min-width:61px;
-        width:61px;
-        height:61px;
-    }
+  #gautam-trading-page .bottom-cta h2{
+    font-size:34px;
+  }
 
-    .benefit-card h3{
-        font-size:18px;
-    }
-
-    .benefit-card p{
-        font-size:16px;
-    }
-
-    .disclaimer{
-        margin:42px 28px;
-        padding:28px;
-    }
-
-    .disclaimer h3{
-        font-size:17px;
-    }
-
-    .disclaimer p{
-        font-size:16px;
-    }
-
-    .footer{
-        font-size:15px;
-    }
+  #gautam-trading-page .bottom-cta .hindi{
+    font-size:19px;
+  }
 }
 </style>
-</head>
 
-<body>
+<!-- MARKET TICKER -->
 
-<!-- HEADER -->
-<header class="header">
-<div class="header-inner">
+<div class="ticker">
+  <div class="ticker-content">
+    <span class="green">NIFTY ▲ 0.8%</span>
+    <span class="green">SENSEX ▲ 1.1%</span>
+    <span class="green">GOLD ▲ 0.4%</span>
+    <span class="red">USDINR ▼ 0.2%</span>
+    <span class="green">BANK NIFTY ▲ 0.7%</span>
 
-<div class="brand">
-<img src="https://i.ibb.co/V0TgF4y3/Gautam-dp.jpg" alt="Stock Learners Logo">
-<div class="brand-name">GAUTAM KUMAR JHA {OFFICIAL}</div>
+    <span class="green">NIFTY ▲ 0.8%</span>
+    <span class="green">SENSEX ▲ 1.1%</span>
+    <span class="green">GOLD ▲ 0.4%</span>
+    <span class="red">USDINR ▼ 0.2%</span>
+    <span class="green">BANK NIFTY ▲ 0.7%</span>
+  </div>
 </div>
-
-<div class="trusted">
-● TRUSTED COMMUNITY
-</div>
-
-</div>
-</header>
 
 <!-- HERO SECTION -->
+
 <section class="hero">
 
-<img class="hero-logo"
-src="https://i.ibb.co/V0TgF4y3/Gautam-dp.jpg"
-alt="Stock Learners">
+  <div class="profile">
+    <img src="https://i.ibb.co/HpxBGgJN/gautam-jha-image.jpg" alt="Gautam Jha">
+  </div>
 
-<div>
-<span class="promise">🛡 No False Promises, Only Real Learning</span>
-</div>
+  <div class="live-badge">
+    🟢 Live Market Community (लाइव मार्केट कम्युनिटी)
+  </div>
 
-<h1>
-Trading Me Consistent Profit Banana Chahte Hain?
-Phele Market Ki Asli Logic Samjhiye
-<span class="gradient-text">GAUTAM KUMAR JHA</span>
-Ke Sath!
-</h1>
+  <h1>
+    Trade Smarter with
+    <span>Gautam Jha</span>
+  </h1>
 
-<p class="hero-description">
-Random tips aur blind trades ke chakkar me loss karna band karein.
-Proper risk management aur technical clarity ke sath market ko handle karna seekhein.
-</p>
+  <div class="hindi-title">
+    (गौतम झा के साथ स्मार्ट ट्रेडिंग करें)
+  </div>
 
-<!-- TELEGRAM JOIN BUTTON -->
-<a href="https://t.me/+T2eDZhEDHnU3YWU1"
-class="join-button"
-target="_blank">
+  <p class="description">
+    Join the free Telegram channel for daily charts,
+    market updates and trading lessons.
 
-<span class="telegram-icon">
-<svg viewBox="0 0 24 24">
-<path d="M9.04 15.47 8.7 20.2c.49 0 .7-.21.95-.46l2.28-2.18 4.73 3.46c.87.48 1.48.23 1.7-.81l3.09-14.5c.3-1.37-.5-1.9-1.34-1.55L1.62 11.12c-1.32.51-1.3 1.24-.23 1.57l4.73 1.47L17.1 7.1c.52-.34.99-.15.6.2z"/>
-</svg>
-</span>
+    <span class="hindi">
+      (रोज़ाना चार्ट, मार्केट अपडेट और ट्रेडिंग सीखने
+      के लिए फ्री टेलीग्राम चैनल जॉइन करें)
+    </span>
+  </p>
 
-<span>JOIN TELEGRAM CHANNEL NOW</span>
+  <a class="telegram-btn"
+     href="https://t.me/+LDo4A3z8PEUyZTJl"
+     target="_blank">
+    ✈️ Join Telegram Free
+    <small>(टेलीग्राम फ्री में जॉइन करें)</small>
+  </a>
 
-</a>
-
-<div class="free-text">
-<span>✓</span> 100% Free Community
-&nbsp; • &nbsp;
-<span>⚡</span> Instant Access
-</div>
+  <div class="free-text">
+    100% Free • No spam (100% फ्री • कोई स्पैम नहीं)
+  </div>
 
 </section>
 
-<!-- BENEFITS SECTION -->
-<section class="benefits">
+<!-- FEATURES SECTION -->
 
-<h2 class="section-title">
-AAPKO HUMARE SATH JUDNE PAR KYA FAYDA HOGA?
-</h2>
+<section class="features">
 
-<div class="benefit-card">
-<div class="benefit-icon">🎓</div>
-<div>
-<h3>Zero to Hero Concepts</h3>
-<p>Stock market ki complete ABCD bilkul simple aur clear bhasha me seekhein.</p>
-</div>
-</div>
+  <div class="feature-card">
+    <span class="feature-icon">📊</span>
+    <h3>Daily Chart Analysis</h3>
+    <p>(रोज़ाना चार्ट विश्लेषण)</p>
+  </div>
 
-<div class="benefit-card">
-<div class="benefit-icon">📈</div>
-<div>
-<h3>Real Chart Breakdowns</h3>
-<p>Live market hours me chart movements aur important zones ki practical learning.</p>
-</div>
-</div>
-
-<div class="benefit-card">
-<div class="benefit-icon">👤</div>
-<div>
-<h3>Capital Safeguard Rules</h3>
-<p>Bina proper stop-loss ke trading na karne ki strict mental habit develop karein.</p>
-</div>
-</div>
-
-<div class="benefit-card">
-<div class="benefit-icon">💬</div>
-<div>
-<h3>Direct Guidance & Updates</h3>
-<p>Daily market observations aur valuable financial insights direct aap tak.</p>
-</div>
-</div>
-
-</section>
-
-<!-- SEBI DISCLAIMER -->
-<section class="disclaimer">
-
-<h3>⚠️ SEBI COMPLIANCE & RISK DISCLOSURE</h3>
-
-<p>
-Is Telegram channel par share kiya gaya saara content,
-images aur technical analysis sirf
-<strong>Educational & Information Purpose</strong>
-ke liye hai.
-</p>
-
-<p>
-Hum <strong>SEBI Registered Advisor/Analyst nahi hain.</strong>
-Hum koi paid advisory, stock tip, buy/sell call ya profit sharing commitment offer nahi karte.
-Financial markets me investment me risk hota hai.
-Apne financial decision se pehle certified advisor se consult karein.
-</p>
-Powered By Ankul Ad Agency
-</section>
-
-<!-- FOOTER -->
-<footer class="footer">
-
-<p>
-© 2026 <strong>GAUTAM KUMAR JHA.</strong>
-All Rights Reserved.
-</p>
-
-<p>
-<a href="#">Privacy Policy</a>
-•
-<a href="#">Terms of Service</a>
-•
-<a href="#">Disclaimer</a>
-</p>
-
-</footer>
-
-</body>
+  <div class="feature-card">
+    <span class="feature-icon">🎯</span>
+    <h3>Clear Entry &amp; Exit Levels</h3>
+    <p>(साफ़ एंट्री और एग्जिट लेवल)</p>
+  </div>
 <!-- Meta Pixel Code -->
 <script>
 !function(f,b,e,v,n,t,s)
@@ -563,11 +434,50 @@ n.queue=[];t=b.createElement(e);t.async=!0;
 t.src=v;s=b.getElementsByTagName(e)[0];
 s.parentNode.insertBefore(t,s)}(window, document,'script',
 'https://connect.facebook.net/en_US/fbevents.js');
-fbq('init', '2367892340665535');
+fbq('init', '1697835565261404');
 fbq('track', 'PageView');
 </script>
 <noscript><img height="1" width="1" style="display:none"
-src="https://www.facebook.com/tr?id=2367892340665535&ev=PageView&noscript=1"
+src="https://www.facebook.com/tr?id=1697835565261404&ev=PageView&noscript=1"
 /></noscript>
 <!-- End Meta Pixel Code -->
-</html>
+  <div class="feature-card">
+    <span class="feature-icon">📚</span>
+    <h3>Learn Price Action</h3>
+    <p>(प्राइस एक्शन सीखें)</p>
+  </div>
+
+  <div class="feature-card">
+    <span class="feature-icon">🛡️</span>
+    <h3>Risk Management Tips</h3>
+    <p>(रिस्क मैनेजमेंट टिप्स)</p>
+  </div>
+
+</section>
+
+<!-- SECOND TELEGRAM CTA -->
+
+<section class="bottom-cta">
+
+  <h2>Don't miss the next move</h2>
+
+  <div class="hindi">
+    (अगला मूव मिस मत करो)
+  </div>
+
+  <a class="telegram-btn"
+     href="https://t.me/+LDo4A3z8PEUyZTJl"
+     target="_blank">
+    ✈️ Join Telegram Free
+    <small>(टेलीग्राम फ्री में जॉइन करें)</small>
+  </a>
+
+</section>
+
+<div class="disclaimer">
+  Trading involves risk. Content is for educational only.
+  <br>
+  ट्रेडिंग में जोखिम शामिल है। यह कंटेंट केवल शिक्षा के उद्देश्य से है।
+</div>
+
+</div>
